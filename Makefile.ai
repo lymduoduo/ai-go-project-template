@@ -1,0 +1,34 @@
+SHELL := /bin/bash
+
+REQ ?=
+NAME ?=
+TEST_CMD ?= go test ./... -v
+
+.PHONY: help ai-init ai-spec ai-design ai-implement ai-review ai-validate
+
+help:
+	@echo "Usage:"
+	@echo "  make -f Makefile.ai ai-init"
+	@echo "  make -f Makefile.ai ai-spec REQ='实现 session lifecycle 管理' NAME=session-lifecycle"
+	@echo "  make -f Makefile.ai ai-design NAME=session-lifecycle"
+	@echo "  make -f Makefile.ai ai-implement NAME=session-lifecycle"
+	@echo "  make -f Makefile.ai ai-review NAME=session-lifecycle"
+	@echo "  make -f Makefile.ai ai-validate NAME=session-lifecycle"
+
+ai-init:
+	@bash scripts/ai-run.sh init
+
+ai-spec:
+	@bash scripts/ai-run.sh spec "$(REQ)" "$(NAME)"
+
+ai-design:
+	@bash scripts/ai-run.sh design "" "$(NAME)"
+
+ai-implement:
+	@bash scripts/ai-run.sh implement "" "$(NAME)"
+
+ai-review:
+	@bash scripts/ai-run.sh review "" "$(NAME)"
+
+ai-validate:
+	@bash scripts/ai-run.sh validate "" "$(NAME)"
